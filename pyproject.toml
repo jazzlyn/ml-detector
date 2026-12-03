@@ -19,8 +19,8 @@ cpu = [
   "torchvision==0.29.2+cpu",
 ]
 cuda = [
-  "torch==2.11.0+cu128",
-  "torchvision==0.26.0+cu128",
+  "torch==2.15.0+cu132",
+  "torchvision==0.29.1+cu132",
 ]
 [tool.uv]
 environments = [
@@ -53,7 +53,7 @@ explicit = true
 
 [[tool.uv.index]]
 name = "torch-cuda"
-url = "https://download.pytorch.org/whl/cu128"
+url = "https://download.pytorch.org/whl/cu132"
 explicit = true
 
 [dependency-groups]
