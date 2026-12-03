@@ -25,19 +25,7 @@
     {
       matchDatasources: ["pypi"],
       matchJsonata: ["managerData.depGroup = 'cuda'"],
-      registryUrls: ["https://download.pytorch.org/whl/cu128"],
+      registryUrls: ["https://download.pytorch.org/whl/cu132"],
     },
-    // {
-    //   description: "torch: exclude specific versions",
-    //   matchDatasources: ["pypi"],
-    //   matchDepNames: ["torch"],
-    //   allowedVersions: "!/^2.9.0/",
-    // },
-    // {
-    //   description: "torchvision: exclude specific versions",
-    //   matchDatasources: ["pypi"],
-    //   matchDepNames: ["torchvision"],
-    //   allowedVersions: "!/^0.24.0/",
-    // },
   ],
 }
