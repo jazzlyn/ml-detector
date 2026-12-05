@@ -10,7 +10,7 @@ on:
 
 jobs:
   docker-build-push:
-    uses: techtales-io/github-workflows/.github/workflows/docker-push.yaml@7275b72af1540389d152b5a30298750d912c235e # v0.5.10
+    uses: techtales-io/github-workflows/.github/workflows/docker-push.yaml@eb4953af7a46606d6c8c0772f9ceb230f4f5d3b4 # v0.5.11
     permissions:
       contents: read
       id-token: write
