@@ -8,7 +8,7 @@ dependencies = [
   "fastapi==0.165.2",
   "opencv-python-headless==5.1.0.95",
   "python-multipart==0.0.34",
-  "pyyaml==6.0.4",
+  "pyyaml==6.0.5",
   "ultralytics==8.4.230",
   "uvicorn==0.56.0",
 ]
