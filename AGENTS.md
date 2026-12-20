@@ -127,6 +127,16 @@ uv run src/inference.py
 - **Dev deps** (`basedpyright`, `ruff`, `pytest`, `pytest-asyncio`, `httpx`) are in `[dependency-groups].dev`
 - **No runtime deps in dev group** — production Docker image runs `uv sync --no-dev`
 
+## Release
+
+Releases are tag-driven. The `publish.yaml` workflow triggers on a `v*.*.*` tag push: it builds and pushes the Docker image (semver tag) and creates a GitHub release with auto-generated notes.
+
+1. Bump `version` in `pyproject.toml` (e.g. `v0.5.3` → `v0.5.4`)
+2. Commit via feature branch + PR, merge to `main`
+3. Tag the merge commit: `git tag v0.5.4 && git push origin v0.5.4`
+
+The version lives only in `pyproject.toml` — no `__version__.py`, no CHANGELOG.
+
 ## Branch & commit rules
 
 - Do NOT commit directly to `main` — use feature branches
