@@ -121,10 +121,6 @@ wheels = [
 ]
 
 [package.optional-dependencies]
-cublas = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cuda-nvrtc", marker = "extra == 'extra-11-ml-detector-cuda'" },
-]
 cudart = [
     { name = "nvidia-cuda-runtime", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
 ]
@@ -137,12 +133,6 @@ cufile = [
 ]
 cupti = [
     { name = "nvidia-cuda-cupti", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
-]
-cusolver = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cusolver", marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cusparse", marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-nvjitlink", marker = "extra == 'extra-11-ml-detector-cuda'" },
 ]
 cusparse = [
     { name = "nvidia-cusparse", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
@@ -317,11 +307,11 @@ dependencies = [
 
 [package.optional-dependencies]
 cpu = [
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" } },
 ]
 cuda = [
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" } },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" } },
     { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" } },
 ]
 
@@ -340,8 +330,8 @@ requires-dist = [
     { name = "opencv-python-headless", specifier = "==5.1.0.95" },
     { name = "python-multipart", specifier = "==0.0.37" },
     { name = "pyyaml", specifier = "==6.0.5" },
-    { name = "torch", marker = "extra == 'cpu'", specifier = "==2.15.0+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "ml-detector", extra = "cpu" } },
-    { name = "torch", marker = "extra == 'cuda'", specifier = "==2.15.0+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
+    { name = "torch", marker = "extra == 'cpu'", specifier = "==2.16.0+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "ml-detector", extra = "cpu" } },
+    { name = "torch", marker = "extra == 'cuda'", specifier = "==2.16.0+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
     { name = "torchvision", marker = "extra == 'cpu'", specifier = "==0.29.2+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "ml-detector", extra = "cpu" } },
     { name = "torchvision", marker = "extra == 'cuda'", specifier = "==0.29.2+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
     { name = "ultralytics", specifier = "==8.4.250" },
@@ -400,27 +390,10 @@ wheels = [
 
 [[package]]
 name = "nvidia-cublas"
-version = "13.4.1.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "extra == 'extra-11-ml-detector-cuda'" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/97/d483a41da34df5c88727c57319576967f6d7befba5028d70928d2999635e/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a5917cb642cfb07f4a0231ee16aec7e2e0357d8cb8b1b78a0c9c68dba3e6afc7", size = 404870805, upload-time = "2026-07-16T09:46:05.62Z" },
-]
-
-[[package]]
-name = "nvidia-cublas"
 version = "13.4.3.11"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cuda-nvrtc", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/42/4c/88be5ab23a60197dce6c4af7098be80fde0bbd146186d4908e50cc5823ab/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:56682374ec2a1c386b20308a834ebb346c438db29db143e6e75b70b1b0009eea", size = 404880902, upload-time = "2026-10-28T16:05:56.301Z" },
@@ -460,27 +433,10 @@ wheels = [
 
 [[package]]
 name = "nvidia-cudnn-cu13"
-version = "9.26.0.51"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/1b/ea72dd62f26ce3e0a7870b85148b75a5987507629b712deebeb87f7cce9a/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:9c976d539786698c71d6bcdbe2053b7485fae062ff7e1215d2f2ff67b1a2149a", size = 519150073, upload-time = "2026-09-10T16:47:58.332Z" },
-]
-
-[[package]]
-name = "nvidia-cudnn-cu13"
 version = "9.28.1.4"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
 dependencies = [
-    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cublas", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/6f/94535c450d44a68ef0b43d7a5e54c0e5ecda2ca3db7daec5d54c8d94e0d8/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a54f205b1db1f2895d99f398754db1369816f0569dd459731f925635cf7b65ec", size = 516817937, upload-time = "2026-11-06T21:52:16.695Z" },
@@ -510,8 +466,7 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", version = "13.4.1.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cublas", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
     { name = "nvidia-cusparse", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
     { name = "nvidia-nvjitlink", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
 ]
@@ -532,22 +487,8 @@ wheels = [
 
 [[package]]
 name = "nvidia-cusparselt-cu13"
-version = "0.8.1"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/7d/2661f2fb3ac4302f3a246f5fc030213ac60c1fe0bce84f9783dbd831dbb7/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:786ce87568c303fadb5afcc7102d454cd3040d75f6f8626f5db460d1871f4dd0", size = 170148586, upload-time = "2025-09-05T18:50:50.248Z" },
-]
-
-[[package]]
-name = "nvidia-cusparselt-cu13"
 version = "0.8.1.post1"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/4d/84149aecfc0cc3c448e09494ba1a71b1667f3dc4179c79834a3c708046aa/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:0dd8522d704f8181f5fa60b14e350495096bc53990749b7685e82262ac53b48c", size = 170148641, upload-time = "2026-10-21T18:26:41.087Z" },
 ]
@@ -563,22 +504,8 @@ wheels = [
 
 [[package]]
 name = "nvidia-nccl-cu13"
-version = "2.30.7"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/34/c500f90c7ae641b8e0f98965b36b8a7ac79cc8b296e8d251fe3eb592ee54/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl", hash = "sha256:cefa7fdb9710efd0f39c5f1be1d61ff6fc9a996c451265bd7fbdcf9455ed4b50", size = 215965170, upload-time = "2026-06-09T03:23:39.73Z" },
-]
-
-[[package]]
-name = "nvidia-nccl-cu13"
 version = "2.32.3"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5b/29/6b277e63c92d91f9cb4d1a3a554e148983de39d54baa652bb52c798af78e/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:1459723080ac889d73a26edfa3e04383a7928ab31ac8f0ec43b3ea9548b04ff3", size = 305100071, upload-time = "2026-09-22T08:30:53.705Z" },
 ]
@@ -593,27 +520,10 @@ wheels = [
 
 [[package]]
 name = "nvidia-nvshmem-cu13"
-version = "3.7.2"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "extra == 'extra-11-ml-detector-cuda'" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4f/4a/037dfbbafc96ad1828ef62326f27970cae2c0eb271cf5b8e6922f32a7427/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b9a4f843c62b5dded8ad33fd6d220e007dcd39f06cee549292f5ba14ce4c235c", size = 135397797, upload-time = "2026-07-17T19:25:26.4Z" },
-]
-
-[[package]]
-name = "nvidia-nvshmem-cu13"
 version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cuda-cccl", marker = "extra != 'extra-11-ml-detector-cpu' or extra == 'extra-11-ml-detector-cuda'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:81a4d1f666543e6d34df6d2ff940c7da1435e34e186aab6f3c2b48861b64ef38", size = 182092449, upload-time = "2026-09-22T19:29:13.847Z" },
@@ -842,7 +752,37 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.15.0+cpu"
+version = "2.16.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "platform_machine == 'x86_64' and sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "cuda-bindings", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "filelock", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "fsspec", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "jinja2", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "networkx", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cublas", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cudnn-cu13", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cusolver", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-cusparselt-cu13", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-nccl-cu13", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "nvidia-nvshmem-cu13", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "setuptools", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "sympy", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "triton", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "typing-extensions", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a2/06/731eb9999d69261995b2ad04ebf268271f1d8370982e4a1c5a1a283ff7c0/torch-2.16.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:9447de737887f91d9c4ed49c8ce8edb517181cbd4f287e23e12e93fae16b01cf", size = 547197991, upload-time = "2026-12-17T15:32:23.268Z" },
+    { url = "https://files.pythonhosted.org/packages/11/93/807c1d184ab67b64249ccc62b61acc50b2cab6928a54ecf3e24c856dba2a/torch-2.16.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:7dfb51e0d3f47e6aca0fd8bba3050de82d8f39ffa7018e721fc10500dfb7b7cf", size = 547156981, upload-time = "2026-12-17T15:33:15.409Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0+cpu"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
@@ -857,66 +797,38 @@ dependencies = [
     { name = "typing-extensions", marker = "extra == 'extra-11-ml-detector-cpu'" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:f089c94912c955269a20e5fee6b6a371209b610849c9ece26e908a748d87a723", upload-time = "2026-10-28T13:19:32Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:17d66ae6f8a49d4dfca368b50b7dc15f7129175e80b4ae2832dfa0cce86d3159", upload-time = "2026-10-28T13:19:55Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e", upload-time = "2026-12-16T14:43:33Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:3a59926c1cc0cb84237056029925db137c1ce586d87e982f6a5d379fe4e6b8e5", upload-time = "2026-12-16T14:44:04Z" },
 ]
 
 [[package]]
 name = "torch"
-version = "2.15.0+cu132"
+version = "2.16.0+cu132"
 source = { registry = "https://download.pytorch.org/whl/cu132" }
 resolution-markers = [
     "platform_machine == 'x86_64' and sys_platform == 'linux'",
 ]
 dependencies = [
     { name = "cuda-bindings", marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "filelock", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "fsspec", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "jinja2", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "networkx", marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cudnn-cu13", version = "9.26.0.51", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-cusparselt-cu13", version = "0.8.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-nccl-cu13", version = "2.30.7", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "nvidia-nvshmem-cu13", version = "3.7.2", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-cublas", marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-cudnn-cu13", marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-cusolver", marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-cusparselt-cu13", marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-nccl-cu13", marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "nvidia-nvshmem-cu13", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "setuptools", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "sympy", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "triton", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "typing-extensions", marker = "extra == 'extra-11-ml-detector-cuda'" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:593e34d5a572e43a6ba5169e851c1eedb4aaab43f5338a257f0bfb30242a95fc", upload-time = "2026-10-28T13:27:43Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:d189677e52622e290cdee7621c5ef38879619ac97d64193b6a93fbb484f93da9", upload-time = "2026-10-28T13:29:58Z" },
-]
-
-[[package]]
-name = "torch"
-version = "2.16.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "platform_machine == 'x86_64' and sys_platform == 'linux'",
-]
-dependencies = [
-    { name = "cuda-bindings", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "filelock", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "fsspec", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "jinja2", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "networkx", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-cublas", version = "13.4.3.11", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-cudnn-cu13", version = "9.28.1.4", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-cusolver", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-cusparselt-cu13", version = "0.8.1.post1", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-nccl-cu13", version = "2.32.3", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "nvidia-nvshmem-cu13", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "setuptools", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "sympy", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "triton", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-    { name = "typing-extensions", marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/06/731eb9999d69261995b2ad04ebf268271f1d8370982e4a1c5a1a283ff7c0/torch-2.16.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:9447de737887f91d9c4ed49c8ce8edb517181cbd4f287e23e12e93fae16b01cf", size = 547197991, upload-time = "2026-12-17T15:32:23.268Z" },
-    { url = "https://files.pythonhosted.org/packages/11/93/807c1d184ab67b64249ccc62b61acc50b2cab6928a54ecf3e24c856dba2a/torch-2.16.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:7dfb51e0d3f47e6aca0fd8bba3050de82d8f39ffa7018e721fc10500dfb7b7cf", size = 547156981, upload-time = "2026-12-17T15:33:15.409Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:179359c6f173a76d769bbad44880a43d443fffedab83ffb180093187c59b26c3", upload-time = "2026-12-16T14:49:37Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu132/torch-2.16.0%2Bcu132-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:613a76034183fafea7ee8a18c541a9654204d49c306614ee29213683b6de4612", upload-time = "2026-12-16T14:51:03Z" },
 ]
 
 [[package]]
@@ -945,7 +857,7 @@ resolution-markers = [
 dependencies = [
     { name = "numpy", marker = "extra == 'extra-11-ml-detector-cpu'" },
     { name = "pillow", marker = "extra == 'extra-11-ml-detector-cpu'" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3", upload-time = "2026-10-28T14:18:50Z" },
@@ -961,7 +873,7 @@ resolution-markers = [
 dependencies = [
     { name = "numpy", marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "pillow", marker = "extra == 'extra-11-ml-detector-cuda'" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cu132/torchvision-0.29.2%2Bcu132-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:9fd706c86025799e7dfec503513cd92f10081f3b99f1dd69994e2201406b8211", upload-time = "2026-10-28T14:19:01Z" },
@@ -1016,9 +928,9 @@ dependencies = [
     { name = "pillow" },
     { name = "psutil" },
     { name = "requests" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
     { name = "torchvision", version = "0.29.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
     { name = "torchvision", version = "0.29.2+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
@@ -1048,9 +960,9 @@ version = "2.2.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
-    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
-    { name = "torch", version = "2.15.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
+    { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7d/c7/ec6f03019b3be4db7638fc77f8884c84c515f5304d73a468e823a7a2f6ce/ultralytics_thop-2.2.6.tar.gz", hash = "sha256:fef78836b846c55f682d37c2e413aad481ecf996160b4f716edd9bc72de45bb0", size = 39760, upload-time = "2026-12-17T17:54:38.785Z" }
 wheels = [
