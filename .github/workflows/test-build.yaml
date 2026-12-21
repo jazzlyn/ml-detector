@@ -11,7 +11,7 @@ on:
 
 jobs:
   docker-build:
-    uses: techtales-io/github-workflows/.github/workflows/docker-build.yaml@eb4953af7a46606d6c8c0772f9ceb230f4f5d3b4 # v0.5.11
+    uses: techtales-io/github-workflows/.github/workflows/docker-build.yaml@e32250c08cb212f4ffca307310d46819ba782ecb # v0.5.12
     permissions:
       contents: read
       packages: read
