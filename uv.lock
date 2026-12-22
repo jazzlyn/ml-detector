@@ -312,7 +312,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'cuda'", specifier = "==2.16.0+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
     { name = "torchvision", marker = "extra == 'cpu'", specifier = "==0.29.2+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "ml-detector", extra = "cpu" } },
     { name = "torchvision", marker = "extra == 'cuda'", specifier = "==0.29.2+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
-    { name = "ultralytics", specifier = "==8.4.251" },
+    { name = "ultralytics", specifier = "==8.4.253" },
     { name = "uvicorn", specifier = "==0.58.0" },
 ]
 provides-extras = ["cpu", "cuda"]
@@ -894,7 +894,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.251"
+version = "8.4.253"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -911,9 +911,9 @@ dependencies = [
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/c7/4a32ade7dcab0e1379317616fc47372d33227c263b5a195bef5181a5a092/ultralytics-8.4.251.tar.gz", hash = "sha256:fc34e6787ff0c0ea9af79a11b13dca6f9c50b6581bd73bbb7251ec7b367b516d", size = 1381221, upload-time = "2026-12-20T20:56:20.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/a2/9ab728fae36e1d31c045dca51c9dc6505e3a931081ee646f593147072895/ultralytics-8.4.253.tar.gz", hash = "sha256:28df5e1b7908875c697c6d7f0f41e7bb43423bab176bbac1198f570447825b62", size = 1395292, upload-time = "2026-12-22T02:11:01.039Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/57/6ee5defaaa180c3022a1e8695b397e86fbcef7a4fd878295b1ecd0dff3fc/ultralytics-8.4.251-py3-none-any.whl", hash = "sha256:a769f5f15b5f77923f8c03e21585532c0ead069d89fce4c6e726275dde39106e", size = 1523785, upload-time = "2026-12-20T20:56:16.03Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/44/5a4205208a9b39021e68ca83c5f1195dd0030c5d1bc2427b32917284d03f/ultralytics-8.4.253-py3-none-any.whl", hash = "sha256:c49f9f8641119cb20269d2813c1830a74ac42374e35b85323c6a2f792fdaeccd", size = 1536655, upload-time = "2026-12-22T02:10:57.104Z" },
 ]
 
 [[package]]

@@ -9,7 +9,7 @@ dependencies = [
   "opencv-python-headless==5.1.0.95",
   "python-multipart==0.0.37",
   "pyyaml==6.0.5",
-  "ultralytics==8.4.251",
+  "ultralytics==8.4.253",
   "uvicorn==0.58.0",
 ]
 
