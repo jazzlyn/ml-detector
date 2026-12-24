@@ -58,7 +58,7 @@ explicit = true
 
 [dependency-groups]
 dev = [
-  "basedpyright==1.40.2",
+  "basedpyright==1.40.3",
   "ruff==0.17.8",
   "pytest==9.2.0",
   "pytest-asyncio==1.5.0",
