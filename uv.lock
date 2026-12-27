@@ -312,7 +312,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'cuda'", specifier = "==2.16.0+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
     { name = "torchvision", marker = "extra == 'cpu'", specifier = "==0.29.2+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "ml-detector", extra = "cpu" } },
     { name = "torchvision", marker = "extra == 'cuda'", specifier = "==0.29.2+cu132", index = "https://download.pytorch.org/whl/cu132", conflict = { package = "ml-detector", extra = "cuda" } },
-    { name = "ultralytics", specifier = "==8.4.254" },
+    { name = "ultralytics", specifier = "==8.4.263" },
     { name = "uvicorn", specifier = "==0.58.0" },
 ]
 provides-extras = ["cpu", "cuda"]
@@ -894,7 +894,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.254"
+version = "8.4.263"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -911,36 +911,35 @@ dependencies = [
     { name = "ultralytics-platform" },
     { name = "ultralytics-thop" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/69/d6/f0db673157a9fe3b14dc315db087f9790d07b2122266f15fd8bd61204a11/ultralytics-8.4.254.tar.gz", hash = "sha256:999e93e2a34fc456a66980ee6572502541b4e472a7c5c1a79016ca2a2af6a974", size = 1395774, upload-time = "2026-12-22T19:22:31.316Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/e0/abcad9ba2208f8d48194601f5c41cbab40b66075caa4769d5734143c7572/ultralytics-8.4.263.tar.gz", hash = "sha256:9e5725ee78820b8f5d95676ad73d95c7c018c6270160354b36485a823c07d306", size = 1393365, upload-time = "2026-12-27T14:52:23.772Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/c9/0f0248256cc67721269080a060d80491525610e352af46368e79d1731c07/ultralytics-8.4.254-py3-none-any.whl", hash = "sha256:2de9917503b29038bb76d4e6fc4071baa2f7798bd421f33416fdb28d8aebb71b", size = 1537281, upload-time = "2026-12-22T19:22:26.89Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/f3/e5551c6cbb803722df1d40bdacd29b27d75abc517d6c67c7310492ae2b21/ultralytics-8.4.263-py3-none-any.whl", hash = "sha256:2cbb4abb3e6fb3e00d02414555275200dd90d8f7c5b77ecdb1c06a562ba8fe7c", size = 1529934, upload-time = "2026-12-27T14:52:19.859Z" },
 ]
 
 [[package]]
 name = "ultralytics-platform"
-version = "0.2.14"
+version = "0.2.25"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/f5/10536a6c99ae75ee838be740694f3b8ae53c78665f6b1d6f5a396f954c5f/ultralytics_platform-0.2.14.tar.gz", hash = "sha256:6f881823491f103351d9ddd32622f1435f54944a1ec795ee96540e93ebf084d9", size = 98327, upload-time = "2026-12-21T00:27:24.067Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/11/be97b5d586bc13ae6eec09dc34b7eb7681eddca9608f7f4685b012edef27/ultralytics_platform-0.2.25.tar.gz", hash = "sha256:3ab38e80bef6753e76d51d7326af8a01073f813eafe4c4347a61022cfe30f3af", size = 100942, upload-time = "2026-12-27T13:49:55.993Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/90/a0/eb80399c2b5ea14e386115fff667d0201d622615a22bbae08535149a3a1b/ultralytics_platform-0.2.14-py3-none-any.whl", hash = "sha256:41c7fe478658cb188f7d272b9b017493454ec165e53f8724bb272ab4758826f6", size = 109156, upload-time = "2026-12-21T00:27:22.46Z" },
+    { url = "https://files.pythonhosted.org/packages/32/9c/6d3cc53f94cfabe33fbef6adb66ad6d6268cef94dc9acb84d6231a256b42/ultralytics_platform-0.2.25-py3-none-any.whl", hash = "sha256:4020b3cdf0beeabf89f01f779afc6c065e21da3768219983aa58ed8d5d5e1d21", size = 111773, upload-time = "2026-12-27T13:49:54.872Z" },
 ]
 
 [[package]]
 name = "ultralytics-thop"
-version = "2.2.6"
+version = "2.2.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(extra != 'extra-11-ml-detector-cpu' and extra != 'extra-11-ml-detector-cuda') or (extra == 'extra-11-ml-detector-cpu' and extra == 'extra-11-ml-detector-cuda')" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "extra == 'extra-11-ml-detector-cpu'" },
     { name = "torch", version = "2.16.0+cu132", source = { registry = "https://download.pytorch.org/whl/cu132" }, marker = "extra == 'extra-11-ml-detector-cuda'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7d/c7/ec6f03019b3be4db7638fc77f8884c84c515f5304d73a468e823a7a2f6ce/ultralytics_thop-2.2.6.tar.gz", hash = "sha256:fef78836b846c55f682d37c2e413aad481ecf996160b4f716edd9bc72de45bb0", size = 39760, upload-time = "2026-12-17T17:54:38.785Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/84/456099dc28f66dc1948568b59b946b18055d4351fb3b0d907ed8d46ae3af/ultralytics_thop-2.2.7.tar.gz", hash = "sha256:b039be024a50a1994731736c739ba5302a84a987b94ebaf98514e08b73c6b60e", size = 39970, upload-time = "2026-12-25T02:11:36.798Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/0d/1818698786bae513949efa1730c834a96051faf686aab8ee72e1cc2a98ef/ultralytics_thop-2.2.6-py3-none-any.whl", hash = "sha256:9e7c803a2b6bdc764b4ff9568afc7c0f88344e79dfa81dcfbb72e9c8ef77f10b", size = 32335, upload-time = "2026-12-17T17:54:37.417Z" },
+    { url = "https://files.pythonhosted.org/packages/41/ed/a9a6cb555299e264ba1ecee14b28925fb2011ae865518a8a31ad5b4adcd0/ultralytics_thop-2.2.7-py3-none-any.whl", hash = "sha256:91c4e4fba72b2fd67a56b121c4cb6881305cbc023d8e545cd076000fbbee439c", size = 32536, upload-time = "2026-12-25T02:11:35.56Z" },
 ]
 
 [[package]]
